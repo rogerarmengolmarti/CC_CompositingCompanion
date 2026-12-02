@@ -7,4 +7,4 @@ __pycache__
 *dev*  
 *pyc
 plugins/*
-!plugins/CompositingCompanionInternals
+!plugins/CC_Internals
