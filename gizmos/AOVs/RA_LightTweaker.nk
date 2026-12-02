@@ -6,8 +6,8 @@ Group {
  tile_color 0x29a580ff
  label "\[value in1]"
  selected true
- xpos -3469
- ypos -10664
+ xpos -713
+ ypos -15906
  addUserKnob {20 LightMenu l Light}
  addUserKnob {41 in1 l AOV t "Select wich Light AOV to tweak" T AOV_Selector.in1}
  addUserKnob {6 viewLightGroup l "View Light Group" +STARTLINE}
@@ -76,7 +76,7 @@ Group {
   xpos -553
   ypos 511
  }
-set N8bb1200 [stack 0]
+set Ndc171200 [stack 0]
  Dot {
   name Dot124
   xpos -1028
@@ -102,7 +102,7 @@ set N8bb1200 [stack 0]
   xpos -1028
   ypos 641
  }
-set Nd50e2880 [stack 0]
+set Nee983600 [stack 0]
  ColorCorrect {
   name ColorCorrect1
   xpos -1062
@@ -113,20 +113,20 @@ set Nd50e2880 [stack 0]
   xpos -1028
   ypos 990
  }
-set N199c7600 [stack 0]
+set N219e6480 [stack 0]
  Dot {
   name Dot7
   xpos -1028
   ypos 1509
  }
-set N2ecc4d00 [stack 0]
+set Nf2d92880 [stack 0]
  Dot {
   name Dot6
   xpos -1028
   ypos 1565
  }
-push $N2ecc4d00
-push $N8bb1200
+push $Nf2d92880
+push $Ndc171200
  Dot {
   name Dot2
   xpos 27
@@ -154,9 +154,9 @@ push $N8bb1200
   xpos -344
   ypos 990
  }
-push $N199c7600
-push $Nd50e2880
-push $N8bb1200
+push $N219e6480
+push $Nee983600
+push $Ndc171200
  Shuffle2 {
   fromInput1 {
    {0}
@@ -179,7 +179,6 @@ push $N8bb1200
   name Merge8
   xpos -587
   ypos 638
-  disable {{parent.addButton}}
  }
  Merge2 {
   inputs 2+1
