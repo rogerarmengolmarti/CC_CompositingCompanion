@@ -1,15 +1,18 @@
 set cut_paste_input [stack 0]
-version 15.1 v2
+version 17.1 v1
 push $cut_paste_input
 Group {
  name RA_LightTweeker1
  tile_color 0x29a580ff
  label "\[value in1]"
  selected true
- xpos -15044
- ypos -1889
+ xpos -3469
+ ypos -10664
  addUserKnob {20 LightMenu l Light}
  addUserKnob {41 in1 l AOV t "Select wich Light AOV to tweak" T AOV_Selector.in1}
+ addUserKnob {6 viewLightGroup l "View Light Group" +STARTLINE}
+ addUserKnob {6 updateLightGroup l "Update Light Group" +STARTLINE}
+ updateLightGroup true
  addUserKnob {41 mix T Merge1.mix}
  addUserKnob {26 text l "<b><font color=#ffffff>Color Tweek</font><b>"}
  addUserKnob {20 master l "@b;master" n 1}
@@ -60,80 +63,110 @@ Group {
  addUserKnob {41 highlights.offset_panelDropped l "panel dropped state" +HIDDEN T ColorCorrect1.highlights.offset_panelDropped}
  addUserKnob {20 "" n -1}
  addUserKnob {26 ""}
- addUserKnob {26 signature l "" +STARTLINE T "<font color=#aaaaaa><font size=\"4\">Light Tweeker</font><font size=\"3\"> v1.0 - by Roger Armengol Martí</font>"}
+ addUserKnob {26 signature l "" +STARTLINE T "<font color=#aaaaaa><font size=\"4\">Light Tweeker</font><font size=\"3\"> v1.1.000 - by Roger Armengol Martí</font>"}
 }
  Input {
   inputs 0
+  name Input1
   xpos -587
-  ypos 389
+  ypos 277
  }
  Dot {
   name Dot89
   xpos -553
   ypos 511
  }
-set N3ba16000 [stack 0]
+set N8bb1200 [stack 0]
  Dot {
   name Dot124
-  xpos -653
+  xpos -1028
   ypos 511
  }
  Shuffle2 {
-  fromInput1 {{0} B}
-  fromInput2 {{0} B}
+  fromInput1 {
+   {0}
+   B
+  }
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 black -1 -1 rgba.red 0 0 black -1 -1 rgba.green 0 1 black -1 -1 rgba.blue 0 2 rgba.alpha 0 3 rgba.alpha 0 3"
   name AOV_Selector
   label "\[value in1]"
-  xpos -687
+  xpos -1062
   ypos 579
  }
-set N3ba16800 [stack 0]
-push 0
- Viewer {
-  inputs 2
-  frame_range 1-100
-  input_number 1
-  monitorOutNDISenderName "NukeX - LIT3A_armengolMartiRoger_nuke_v05 - Viewer1"
-  name Viewer1
-  xpos -422
-  ypos 710
+ Dot {
+  name Dot5
+  xpos -1028
+  ypos 641
  }
-push $N3ba16000
+set Nd50e2880 [stack 0]
+ ColorCorrect {
+  name ColorCorrect1
+  xpos -1062
+  ypos 750
+ }
+ Dot {
+  name Dot171
+  xpos -1028
+  ypos 990
+ }
+set N199c7600 [stack 0]
+ Dot {
+  name Dot7
+  xpos -1028
+  ypos 1509
+ }
+set N2ecc4d00 [stack 0]
+ Dot {
+  name Dot6
+  xpos -1028
+  ypos 1565
+ }
+push $N2ecc4d00
+push $N8bb1200
  Dot {
   name Dot2
-  xpos -421
+  xpos 27
   ypos 511
  }
  Dot {
   name Dot1
-  xpos -421
-  ypos 869
+  xpos 27
+  ypos 1270
  }
  Input {
   inputs 0
   name mask
-  xpos -843
-  ypos 607
+  xpos -378
+  ypos 784
   number 1
  }
-push $N3ba16800
- ColorCorrect {
-  gain {1 1 1 1}
-  gain_panelDropped true
-  name ColorCorrect1
-  xpos -687
-  ypos 685
+ Dot {
+  name Dot3
+  xpos -344
+  ypos 834
  }
  Dot {
-  name Dot171
-  xpos -653
-  ypos 792
+  name Dot4
+  xpos -344
+  ypos 990
  }
-push $N3ba16800
-push $N3ba16000
+push $N199c7600
+push $Nd50e2880
+push $N8bb1200
  Shuffle2 {
-  fromInput1 {{0} B}
+  fromInput1 {
+   {0}
+   B
+  }
   in1 rgb
-  fromInput2 {{0} B}
+  fromInput2 {
+   {0}
+   B
+  }
   mappings "4 rgba.red 0 0 rgba.red 0 0 rgba.green 0 1 rgba.green 0 1 rgba.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
   name Shuffle64
   label "\[value in1]"
@@ -153,22 +186,56 @@ push $N3ba16000
   operation plus
   name Merge1
   xpos -587
-  ypos 789
+  ypos 987
  }
  Shuffle2 {
   inputs 2
-  fromInput1 {{0} B A}
-  fromInput2 {{1} B A}
+  fromInput1 {
+   {0}
+   B
+   A
+  }
+  fromInput2 {
+   {1}
+   B
+   A
+  }
   in2 alpha
   mappings "4 rgba.red 0 0 rgba.red 0 0 rgba.green 0 1 rgba.green 0 1 rgba.blue 0 2 rgba.blue 0 2 rgba.alpha 1 0 rgba.alpha 0 3"
   name Shuffle1
   label "\[value in1]"
   xpos -587
-  ypos 860
+  ypos 1261
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  in1 {{{parent.AOV_Selector.in1}}}
+  fromInput2 {
+   {0}
+   B
+   A
+  }
+  name Shuffle2
+  label "\[value in1]"
+  xpos -587
+  ypos 1500
+  disable {{!parent.updateLightGroup}}
+ }
+ Switch {
+  inputs 2
+  which {{parent.viewLightGroup}}
+  name Switch1
+  xpos -587
+  ypos 1562
  }
  Output {
   name Output1
   xpos -587
-  ypos 1165
+  ypos 1850
  }
 end_group
