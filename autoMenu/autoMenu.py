@@ -14,6 +14,11 @@ ccVars = CCVariables()
 ICONS_DIR  = ccVars.ICONS_DIR
 TEMPLATES_DIR = ccVars.TEMPLATES_DIR
 GIZMOS_DIR = ccVars.GIZMOS_DIR
+CC_VERSION = ccVars.CC_VERSION
+CC_VERSION_DATE = ccVars.CC_VERSION_DATE
+CC_AUTHOR = ccVars.CC_AUTHOR
+CC_CONTACT = ccVars.CC_CONTACT
+CC_WEBSITE = ccVars.CC_WEBSITE
 
 
 
@@ -116,7 +121,13 @@ class CCMenuBuilder:
             menubar = nuke.menu("Nuke")
             mb_ccMenu = menubar.addMenu("[CC]")
             mb_ccMenu_tools = mb_ccMenu.addMenu("Tools")
+            mb_ccMenu_about = mb_ccMenu.addMenu("About")
+
+            #---- Tools submenu -----
             self._buildToolsMenu(mb_ccMenu_tools)
+
+            #---- About submenu -----
+            mb_ccMenu_about.addCommand("Info", lambda: nuke.message(f"Compositing Companion \nv{CC_VERSION} | {CC_VERSION_DATE}\n\nDeveloped by: {CC_AUTHOR}\nContact: {CC_CONTACT}\n\nWebsite: {CC_WEBSITE}"))
 
             # ----- Load Plugins -----
             self._loadPlugins()
