@@ -14,3 +14,4 @@ class CCVariables:
     GIZMOS_DIR = os.path.join(os.path.dirname(__file__), "gizmos")
     DEFAULTS_DIR = os.path.join(os.path.dirname(__file__), "defaults")
     TOOLS_DIR = os.path.join(os.path.dirname(__file__), "tools")
+    CC_VERSION = '0.1.000'

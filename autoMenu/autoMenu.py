@@ -121,6 +121,7 @@ class CCMenuBuilder:
             # ----- Load Plugins -----
             self._loadPlugins()
 
+
         except Exception as e:
             nuke.message("[CC] Error when building menu: {}".format(e))
             raise
@@ -161,12 +162,12 @@ class CCMenuBuilder:
         try:
             entries = sorted(os.listdir(self.pluginDir))
         except OSError as e:
-            print("[CC] Error accessing directory '{}': {}".format(directory, e))
+            print("[CC] Error accessing directory '{}': {}".format(entries, e))
             return
 
         for entry in entries:
             path = os.path.join(self.pluginDir, entry)
-            print(f'[CC] Plugins Detected: {entry} path: {path}')
+            print(f'[CC] Plugins Detected: {entry}')
             try:
                 nuke.pluginAddPath(path)
             except:

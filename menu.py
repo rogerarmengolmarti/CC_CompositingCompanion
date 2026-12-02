@@ -21,4 +21,6 @@ menuOperations = autoMenu.CCMenuBuilder(ccVars.PLUGIN_DIR)
 
 menuOperations.createCCMenu(pluginRoot=ccVars.PLUGIN_DIR)
 
+print('')
 print("[CC] Compositing Companion plugin initialized successfully.")
+print('')
