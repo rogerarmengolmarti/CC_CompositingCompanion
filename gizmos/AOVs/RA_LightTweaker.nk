@@ -6,8 +6,8 @@ Group {
  tile_color 0x29a580ff
  label "\[value in1]"
  selected true
- xpos -713
- ypos -15906
+ xpos -855
+ ypos -15870
  addUserKnob {20 LightMenu l Light}
  addUserKnob {41 in1 l AOV t "Select wich Light AOV to tweak" T AOV_Selector.in1}
  addUserKnob {6 viewLightGroup l "View Light Group" +STARTLINE}
@@ -63,7 +63,7 @@ Group {
  addUserKnob {41 highlights.offset_panelDropped l "panel dropped state" +HIDDEN T ColorCorrect1.highlights.offset_panelDropped}
  addUserKnob {20 "" n -1}
  addUserKnob {26 ""}
- addUserKnob {26 signature l "" +STARTLINE T "<font color=#aaaaaa><font size=\"4\">Light Tweeker</font><font size=\"3\"> v1.1.000 - by Roger Armengol Martí</font>"}
+ addUserKnob {26 signature l "" +STARTLINE T "<font color=#aaaaaa><font size=\"4\">Light Tweeker</font><font size=\"3\"> v1.1.002 - by Roger Armengol Martí</font>"}
 }
  Input {
   inputs 0
@@ -76,7 +76,7 @@ Group {
   xpos -553
   ypos 511
  }
-set Ndc171200 [stack 0]
+set N205c2400 [stack 0]
  Dot {
   name Dot124
   xpos -1028
@@ -91,18 +91,19 @@ set Ndc171200 [stack 0]
    {0}
    B
   }
-  mappings "4 black -1 -1 rgba.red 0 0 black -1 -1 rgba.green 0 1 black -1 -1 rgba.blue 0 2 rgba.alpha 0 3 rgba.alpha 0 3"
   name AOV_Selector
   label "\[value in1]"
+  selected true
   xpos -1062
   ypos 579
  }
+set N2307f700 [stack 0]
  Dot {
   name Dot5
   xpos -1028
   ypos 641
  }
-set Nee983600 [stack 0]
+set N48fb1180 [stack 0]
  ColorCorrect {
   name ColorCorrect1
   xpos -1062
@@ -113,20 +114,20 @@ set Nee983600 [stack 0]
   xpos -1028
   ypos 990
  }
-set N219e6480 [stack 0]
+set Ndc170480 [stack 0]
  Dot {
   name Dot7
   xpos -1028
   ypos 1509
  }
-set Nf2d92880 [stack 0]
+set Nf2d91200 [stack 0]
  Dot {
   name Dot6
   xpos -1028
   ypos 1565
  }
-push $Nf2d92880
-push $Ndc171200
+push $Nf2d91200
+push $N205c2400
  Dot {
   name Dot2
   xpos 27
@@ -154,9 +155,9 @@ push $Ndc171200
   xpos -344
   ypos 990
  }
-push $N219e6480
-push $Nee983600
-push $Ndc171200
+push $Ndc170480
+push $N48fb1180
+push $N205c2400
  Shuffle2 {
   fromInput1 {
    {0}
@@ -236,5 +237,19 @@ push $Ndc171200
   name Output1
   xpos -587
   ypos 1850
+ }
+push $N2307f700
+push 0
+ Viewer {
+  inputs 2
+  frame_range 1001-1200
+  input_number 1
+  viewerProcess "ACES 1.0 - SDR Video (sRGB - Display)"
+  render_settings_schema false
+  monitorOutNDISenderName "Nuke - sq040-sh010_Compositing_v0003 - Viewer1"
+  name Viewer1
+  xpos -640
+  ypos -9
+  hide_input true
  }
 end_group
