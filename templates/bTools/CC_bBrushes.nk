@@ -1,0 +1,567 @@
+set cut_paste_input [stack 0]
+version 17.1 v1
+BackdropNode {
+ inputs 0
+ name BackdropNode19
+ tile_color 0x304168ff
+ label <center>bBrushes
+ note_font "Verdana Bold"
+ note_font_size 75
+ selected true
+ xpos -4403
+ ypos -15326
+ bdwidth 1164
+ bdheight 1750
+ z_order 4
+}
+BackdropNode {
+ inputs 0
+ name BackdropNode20
+ tile_color 0x464475ff
+ label "<center>Material AOV"
+ note_font "Verdana Bold"
+ note_font_size 25
+ selected true
+ xpos -4355
+ ypos -15073
+ bdwidth 328
+ bdheight 1271
+ z_order 5
+}
+BackdropNode {
+ inputs 0
+ name BackdropNode21
+ tile_color 0x7f7f7fff
+ label Alpha
+ note_font "Verdana Bold"
+ note_font_size 25
+ selected true
+ xpos -3572
+ ypos -15072
+ bdwidth 121
+ bdheight 1422
+ z_order 5
+}
+BackdropNode {
+ inputs 0
+ name BackdropNode22
+ tile_color 0x1f6c73ff
+ label "<center>Light Grop AOV"
+ note_font "Verdana Bold"
+ note_font_size 25
+ selected true
+ xpos -3937
+ ypos -15071
+ bdwidth 305
+ bdheight 1264
+ z_order 5
+}
+BackdropNode {
+ inputs 0
+ name BackdropNode23
+ tile_color 0x4f848eff
+ label "<center>Light Select"
+ note_font "Verdana Bold"
+ note_font_size 15
+ selected true
+ xpos -3911
+ ypos -14938
+ bdwidth 258
+ bdheight 157
+ z_order 6
+}
+push $cut_paste_input
+Dot {
+ name Dot36
+ selected true
+ xpos -3385
+ ypos -15520
+}
+Unpremult {
+ channels all
+ name Unpremult2
+ selected true
+ xpos -3419
+ ypos -15380
+}
+Dot {
+ name Dot32
+ selected true
+ xpos -3385
+ ypos -15220
+}
+set N568e9200 [stack 0]
+Dot {
+ name Dot31
+ selected true
+ xpos -3519
+ ypos -15220
+}
+Dot {
+ name Dot26
+ selected true
+ xpos -3519
+ ypos -14971
+}
+set N55999f80 [stack 0]
+Dot {
+ name Dot16
+ selected true
+ xpos -3735
+ ypos -14971
+}
+set N5599a880 [stack 0]
+Dot {
+ name Dot17
+ selected true
+ xpos -4152
+ ypos -14971
+}
+Dot {
+ name Dot18
+ selected true
+ xpos -4152
+ ypos -14735
+}
+set N5599b600 [stack 0]
+Dot {
+ name Dot19
+ selected true
+ xpos -4276
+ ypos -14735
+}
+add_layer {albedoglossyreflection albedoglossyreflection.red albedoglossyreflection.green albedoglossyreflection.blue}
+Shuffle2 {
+ fromInput1 {
+  {0}
+  B
+ }
+ in1 albedoglossyreflection
+ fromInput2 {
+  {0}
+  B
+ }
+ mappings "4 albedoglossyreflection.red 0 0 rgba.red 0 0 albedoglossyreflection.green 0 1 rgba.green 0 1 albedoglossyreflection.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+ name Shuffle5
+ label "\[value in1]"
+ selected true
+ xpos -4310
+ ypos -14665
+}
+Dot {
+ name Dot22
+ selected true
+ xpos -4276
+ ypos -14582
+}
+push $N5599b600
+add_layer {albedo albedo.red albedo.green albedo.blue}
+Shuffle2 {
+ fromInput1 {
+  {0}
+  B
+ }
+ in1 albedo
+ fromInput2 {
+  {0}
+  B
+ }
+ mappings "4 albedo.red 0 0 rgba.red 0 0 albedo.green 0 1 rgba.green 0 1 albedo.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+ name Shuffle6
+ label "\[value in1]"
+ selected true
+ xpos -4186
+ ypos -14665
+}
+Merge2 {
+ inputs 2
+ operation plus
+ bbox B
+ name Merge4
+ selected true
+ xpos -4186
+ ypos -14585
+}
+Clamp {
+ channels rgb
+ minimum 0.0015
+ name Clamp2
+ selected true
+ xpos -4186
+ ypos -14469
+}
+Dot {
+ name Dot20
+ selected true
+ xpos -4152
+ ypos -14377
+}
+set N6576fb00 [stack 0]
+Dot {
+ name Dot23
+ selected true
+ xpos -4152
+ ypos -14263
+}
+set N592a3180 [stack 0]
+Dot {
+ name Dot24
+ selected true
+ xpos -4296
+ ypos -14263
+}
+add_layer {BrshDistribution BrshDistribution.red BrshDistribution.green BrshDistribution.blue BrshDistribution.alpha}
+Group {
+ name RA_Bilateral3
+ tile_color 0x29a580ff
+ selected true
+ xpos -4330
+ ypos -14175
+ disable_group_view true
+ addUserKnob {20 Settings l Setttings}
+ addUserKnob {26 scaling_TXT l "" +STARTLINE T "<font color=#4cc799><font size=\"4\"><b><br>\nBilateral\n"}
+ addUserKnob {7 blur l Blur t "Higher values increase the canvas distance the filter searches for pixels to average together, dictating the maximum possible size of your blur." R 0 50}
+ blur 25
+ addUserKnob {7 distanceLimit l "Distance Limit" t "Lower values prioritize pixels immediately next to the center, keeping the blur tight and localized. Higher values allow pixels further away to have equal blending weight, creating a much broader, smoother, and more generalized blur across the image." R 0 80}
+ distanceLimit 40
+ addUserKnob {7 tolerance l Tolerance t "Lower values act as a strict edge-lock, preventing pixels of different colors or brightness levels from blending. High values bypass edge detection entirely, causing the filter to wash across color boundaries like a standard Gaussian blur"}
+ tolerance 0.25
+ addUserKnob {41 filter l Filter T Bilateral_INTERNAL.filter}
+ addUserKnob {26 ""}
+ addUserKnob {26 signature l "" +STARTLINE T "<font color=#aaaaaa><font size=\"4\">Bilateral</font><font size=\"3\"> v1.0.1 - by Roger Armengol Martí</font>"}
+ addUserKnob {20 Input}
+ addUserKnob {26 scaling_TXT_1 l "" +STARTLINE T "<font color=#4cc799><font size=\"4\"><b><br>\nInput"}
+ addUserKnob {41 channels l Channels T Bilateral_INTERNAL.channels}
+ addUserKnob {41 guide l "Guide Channels" T Bilateral_INTERNAL.guide}
+ addUserKnob {26 "" l Mask T ""}
+ addUserKnob {41 maskChannelMask l "" -STARTLINE T Bilateral_INTERNAL.maskChannelMask}
+ addUserKnob {41 invertMask l Invert -STARTLINE T Bilateral_INTERNAL.invertMask}
+ addUserKnob {26 ""}
+}
+ Input {
+  inputs 0
+  name Input1
+  xpos 508
+  ypos 281
+ }
+ Dot {
+  name Dot1
+  xpos 542
+  ypos 350
+ }
+set N58279a80 [stack 0]
+ Dot {
+  name Dot2
+  xpos 671
+  ypos 350
+ }
+ Dot {
+  name Dot5
+  xpos 671
+  ypos 447
+ }
+push $N58279a80
+ Dot {
+  name Dot4
+  xpos 432
+  ypos 350
+ }
+ Dot {
+  name Dot3
+  xpos 431
+  ypos 447
+ }
+push $N58279a80
+ Bilateral2 {
+  inputs 3
+  channels rgb
+  guide BrshDistribution
+  size {{parent.blur}}
+  positionalSigma {{parent.distanceLimit}}
+  colorSigma {{parent.tolerance}}
+  maskChannelMask none
+  name Bilateral_INTERNAL
+  xpos 508
+  ypos 444
+ }
+set N5a8dad00 [stack 0]
+push 0
+ Viewer {
+  inputs 2
+  frame 1
+  frame_range 1-50
+  input_number 1
+  viewerProcess "ACES 1.0 - SDR Video (sRGB - Display)"
+  render_settings_schema false
+  monitorOutNDISenderName "NukeX - generalWorker_bTools_v001 - Viewer1"
+  name Viewer1
+  xpos 620
+  ypos -9
+  hide_input true
+ }
+push $N5a8dad00
+ Output {
+  name Output1
+  xpos 508
+  ypos 544
+ }
+end_group
+Dot {
+ name Dot25
+ selected true
+ xpos -4296
+ ypos -14072
+}
+push $N592a3180
+Dissolve {
+ inputs 2
+ which 0.5
+ invert_mask true
+ name Dissolve2
+ selected true
+ xpos -4186
+ ypos -14081
+}
+Dot {
+ name Dot21
+ selected true
+ xpos -4152
+ ypos -13897
+}
+push $N5599a880
+Shuffle2 {
+ fromInput1 {
+  {0}
+  B
+ }
+ fromInput2 {
+  {0}
+  B
+ }
+ mappings "4 rgba.red 0 0 rgba.red 0 0 rgba.green 0 1 rgba.green 0 1 rgba.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+ name Shuffle7
+ label "\[value in1]"
+ selected true
+ xpos -3769
+ ypos -14857
+}
+Dot {
+ name Dot27
+ selected true
+ xpos -3735
+ ypos -14735
+}
+set N5856a400 [stack 0]
+Clamp {
+ channels rgb
+ minimum 0.0015
+ name Clamp1
+ selected true
+ xpos -3769
+ ypos -14659
+}
+push $N6576fb00
+Merge2 {
+ inputs 2
+ operation divide
+ bbox B
+ Achannels rgb
+ Bchannels rgb
+ output {rgba.red rgba.green rgba.blue -rgba.alpha}
+ name Merge5
+ selected true
+ xpos -3769
+ ypos -14380
+}
+Dot {
+ name Dot28
+ selected true
+ xpos -3735
+ ypos -14263
+}
+set N5856ba80 [stack 0]
+Dot {
+ name Dot29
+ selected true
+ xpos -3879
+ ypos -14263
+}
+Group {
+ name RA_Bilateral2
+ tile_color 0x29a580ff
+ selected true
+ xpos -3913
+ ypos -14175
+ disable_group_view true
+ addUserKnob {20 Settings l Setttings}
+ addUserKnob {26 scaling_TXT l "" +STARTLINE T "<font color=#4cc799><font size=\"4\"><b><br>\nBilateral\n"}
+ addUserKnob {7 blur l Blur t "Higher values increase the canvas distance the filter searches for pixels to average together, dictating the maximum possible size of your blur." R 0 50}
+ blur 25
+ addUserKnob {7 distanceLimit l "Distance Limit" t "Lower values prioritize pixels immediately next to the center, keeping the blur tight and localized. Higher values allow pixels further away to have equal blending weight, creating a much broader, smoother, and more generalized blur across the image." R 0 80}
+ distanceLimit 40
+ addUserKnob {7 tolerance l Tolerance t "Lower values act as a strict edge-lock, preventing pixels of different colors or brightness levels from blending. High values bypass edge detection entirely, causing the filter to wash across color boundaries like a standard Gaussian blur"}
+ tolerance 0.25
+ addUserKnob {41 filter l Filter T Bilateral_INTERNAL.filter}
+ addUserKnob {26 ""}
+ addUserKnob {26 signature l "" +STARTLINE T "<font color=#aaaaaa><font size=\"4\">Bilateral</font><font size=\"3\"> v1.0.1 - by Roger Armengol Martí</font>"}
+ addUserKnob {20 Input}
+ addUserKnob {26 scaling_TXT_1 l "" +STARTLINE T "<font color=#4cc799><font size=\"4\"><b><br>\nInput"}
+ addUserKnob {41 channels l Channels T Bilateral_INTERNAL.channels}
+ addUserKnob {41 guide l "Guide Channels" T Bilateral_INTERNAL.guide}
+ addUserKnob {26 "" l Mask T ""}
+ addUserKnob {41 maskChannelMask l "" -STARTLINE T Bilateral_INTERNAL.maskChannelMask}
+ addUserKnob {41 invertMask l Invert -STARTLINE T Bilateral_INTERNAL.invertMask}
+ addUserKnob {26 ""}
+}
+ Input {
+  inputs 0
+  name Input1
+  xpos 508
+  ypos 281
+ }
+ Dot {
+  name Dot1
+  xpos 542
+  ypos 350
+ }
+set N5fcfb180 [stack 0]
+ Dot {
+  name Dot2
+  xpos 671
+  ypos 350
+ }
+ Dot {
+  name Dot5
+  xpos 671
+  ypos 447
+ }
+push $N5fcfb180
+ Dot {
+  name Dot4
+  xpos 432
+  ypos 350
+ }
+ Dot {
+  name Dot3
+  xpos 431
+  ypos 447
+ }
+push $N5fcfb180
+ Bilateral2 {
+  inputs 3
+  channels rgb
+  guide BrshDistribution
+  size {{parent.blur}}
+  positionalSigma {{parent.distanceLimit}}
+  colorSigma {{parent.tolerance}}
+  maskChannelMask none
+  name Bilateral_INTERNAL
+  xpos 508
+  ypos 444
+ }
+set N5a8b2800 [stack 0]
+push 0
+ Viewer {
+  inputs 2
+  frame 1
+  frame_range 1-50
+  input_number 1
+  viewerProcess "ACES 1.0 - SDR Video (sRGB - Display)"
+  render_settings_schema false
+  monitorOutNDISenderName "NukeX - generalWorker_bTools_v001 - Viewer1"
+  name Viewer1
+  xpos 620
+  ypos -9
+  hide_input true
+ }
+push $N5a8b2800
+ Output {
+  name Output1
+  xpos 508
+  ypos 544
+ }
+end_group
+Dot {
+ name Dot30
+ selected true
+ xpos -3879
+ ypos -14072
+}
+push $N5856ba80
+Dissolve {
+ inputs 2
+ which 1
+ invert_mask true
+ name Dissolve3
+ selected true
+ xpos -3769
+ ypos -14081
+}
+Merge2 {
+ inputs 2
+ operation multiply
+ bbox B
+ name Merge6
+ selected true
+ xpos -3769
+ ypos -13900
+}
+Dot {
+ name Dot33
+ selected true
+ xpos -3735
+ ypos -13851
+}
+push $N55999f80
+Copy {
+ inputs 2
+ from0 -rgba.alpha
+ to0 -rgba.alpha
+ channels rgb
+ name Copy2
+ selected true
+ xpos -3553
+ ypos -13866
+}
+Dot {
+ name Dot34
+ selected true
+ xpos -3519
+ ypos -13694
+}
+push $N5856a400
+push $N568e9200
+Merge2 {
+ inputs 2
+ operation from
+ bbox B
+ Achannels {rgba.red rgba.green rgba.blue -rgba.alpha}
+ Bchannels {rgba.red rgba.green rgba.blue -rgba.alpha}
+ output {rgba.red rgba.green rgba.blue -rgba.alpha}
+ name Merge7
+ selected true
+ xpos -3419
+ ypos -14738
+}
+Merge2 {
+ inputs 2
+ operation plus
+ bbox B
+ name Merge8
+ selected true
+ xpos -3419
+ ypos -13697
+}
+Premult {
+ channels all
+ name Premult2
+ selected true
+ xpos -3419
+ ypos -13568
+}
+Dot {
+ name Dot35
+ selected true
+ xpos -3385
+ ypos -13416
+}
